@@ -1,0 +1,19 @@
+{
+  "name": "youtube-comment-agent",
+  "version": "1.0.0",
+  "description": "유튜브 댓글 에이전트 대시보드 (트랙 2 과제)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "playwright-core": "^1.65.1",
+    "yaml": "^2.9.1",
+    "youtubei.js": "^18.3.0"
+  }
+}

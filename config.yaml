@@ -1,0 +1,39 @@
+# 유튜브 댓글 에이전트 설정
+# 프로필 이름 = 이 폴더 안 profiles/<이름> 에 만들어지는 크롬 프로필 폴더
+profiles: [유튜브1, 유튜브2, 유튜브3]
+
+comment:
+  min_chars: 40
+  max_chars: 120
+  brand: 운명원
+
+limits:
+  daily_max_comments: 10   # 하루 게시 상한 (성공 기준, 삭제해도 차감 안 됨)
+
+# 게시 확인 후 자동 삭제 (시연용 정리). true면 "게시 완료·확인" 뒤 delete_after_seconds 초 기다렸다가 내 댓글을 지웁니다.
+cleanup:
+  auto_delete_after_verify: true
+  delete_after_seconds: 15
+
+# 영상 불러오기 검색어 (최신순으로 합쳐서 보여줌)
+search:
+  keywords: [연애 고민, 연애 조언, 남자 심리 연애, 여자 심리 연애, 재회 연애, 짝사랑 고민, 썸 연애]
+  upload_date: week        # today | week | month
+  max_results: 24
+
+# 뜨기 직전 영상 찾기 (가점)
+rising:
+  keyword: 연애
+  min_views: 1000
+  max_views: 5000
+  min_views_per_hour: 150
+
+typing:
+  min_delay_ms: 60         # 한 글자 사이 지연 (최소)
+  max_delay_ms: 160        # 한 글자 사이 지연 (최대)
+
+ai:
+  provider: auto           # auto | anthropic | openai | gemini  (auto = .env에 있는 키 순서대로)
+  anthropic_model: claude-sonnet-5-5
+  openai_model: gpt-4.1-mini
+  gemini_model: gemini-3.5-flash-lite

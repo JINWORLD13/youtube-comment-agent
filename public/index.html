@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>유튜브 댓글 에이전트</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>유튜브 댓글 에이전트</h1>
+      <span class="sub">영상 불러오기 → 영상 선택 → 댓글 달기</span>
+    </div>
+    <div class="status-bar">
+      <div class="pill" id="todayPill">오늘 0 / 10</div>
+      <div class="pill" id="aiPill">AI —</div>
+      <div class="pill" id="cleanupPill" title="config.yaml의 cleanup 설정">자동 삭제 —</div>
+      <div class="profiles" id="profiles"></div>
+    </div>
+  </header>
+
+  <main class="cols">
+    <!-- ① -->
+    <section class="col" id="col1">
+      <div class="col-head"><span class="num">1</span><h2>영상 불러오기</h2></div>
+      <button class="btn primary big" id="loadBtn">영상 불러오기</button>
+      <div class="row small-gap">
+        <input id="keyword" placeholder="검색어 (비우면 기본 연애 키워드)" />
+        <button class="btn ghost" id="risingBtn" title="'연애' 키워드 · 조회수 1,000~5,000 · 시간당 150회 이상">뜨기 직전 찾기</button>
+      </div>
+      <p class="hint" id="listHint">버튼을 누르면 최신 연애 영상이 뜹니다.</p>
+      <ul class="video-list" id="videoList"></ul>
+    </section>
+
+    <!-- ② -->
+    <section class="col" id="col2">
+      <div class="col-head"><span class="num">2</span><h2>영상 선택</h2></div>
+      <div class="row small-gap">
+        <input id="linkInput" placeholder="또는 유튜브 링크 붙여넣기" />
+        <button class="btn ghost" id="linkBtn">불러오기</button>
+      </div>
+      <div id="selectEmpty" class="empty">왼쪽 목록에서 영상을 고르거나 링크를 넣으세요.</div>
+      <div id="selected" class="hidden">
+        <a class="sel-video" id="selVideo" target="_blank" rel="noopener">
+          <img id="selThumb" alt="" />
+          <div>
+            <div class="sel-title" id="selTitle"></div>
+            <div class="meta" id="selMeta"></div>
+          </div>
+        </a>
+        <div id="draftLoading" class="loading hidden"><span class="spinner"></span>AI가 자막과 인기 댓글을 읽는 중…</div>
+        <div id="draftBox" class="hidden">
+          <label class="lbl">영상 속 고민 한 줄</label>
+          <div class="concern" id="concern"></div>
+          <label class="lbl">짚은 장면 · 말</label>
+          <div class="scene" id="scene"></div>
+          <label class="lbl">댓글 초안 <span class="count" id="charCount"></span></label>
+          <textarea id="draft" rows="5"></textarea>
+          <div class="checks" id="checks"></div>
+          <div class="row small-gap">
+            <button class="btn ghost" id="redraftBtn">다시 쓰기</button>
+            <span class="meta" id="sourceInfo"></span>
+          </div>
+          <div class="warn hidden" id="already"></div>
+        </div>
+        <div class="error hidden" id="draftError"></div>
+      </div>
+    </section>
+
+    <!-- ③ -->
+    <section class="col" id="col3">
+      <div class="col-head"><span class="num">3</span><h2>댓글 달기</h2></div>
+      <label class="lbl">계정 (크롬 프로필)</label>
+      <select id="profileSel"></select>
+      <button class="btn primary big" id="postBtn" disabled>댓글 달기</button>
+      <p class="hint" id="postHint">영상을 고르고 초안이 준비되면 누를 수 있어요.</p>
+
+      <ol class="steps" id="steps">
+        <li data-step="opening">프로필 여는 중</li>
+        <li data-step="typing">입력 중</li>
+        <li data-step="posted">게시 완료 · 댓글 보기</li>
+        <li data-step="deleted" id="deleteStep">삭제 완료</li>
+      </ol>
+      <div class="job-msg" id="jobMsg"></div>
+      <div class="job-links" id="jobLinks"></div>
+    </section>
+  </main>
+
+  <section class="log">
+    <div class="log-head">
+      <h2>기록</h2>
+      <span class="meta">영상당 1개 · 하루 상한 · 시간순</span>
+      <span class="meta" id="logUpdated"></span>
+      <button class="btn ghost sm" id="clearLog" title="지금 기록을 백업 파일로 옮기고 표를 비웁니다">기록 비우기</button>
+      <button class="btn ghost sm" id="refreshLog">새로고침</button>
+    </div>
+    <table>
+      <thead><tr><th>시간</th><th>영상</th><th>프로필</th><th>댓글</th><th>결과</th><th></th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
